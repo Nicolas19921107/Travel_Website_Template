@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅遊規劃｜色塊草圖</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 24px auto; padding: 0 16px; max-width: 1140px; font: 16px/1.5 system-ui, sans-serif; color: #20242b; }
+  h1,h2,p { margin: 0 0 12px; }
+  section { margin-bottom: 28px; }
+  .block { padding: 14px; border: 1px solid #989da5; }
+  .nav { background: #e5e7eb; }
+  .input { background: #dceafe; }
+  .places { background: #d8ebde; }
+  .plan { background: #fff0c8; }
+  .review { background: #eddff3; }
+  .block p:last-child { margin-bottom: 0; }
+  .flow,.columns,.mobile { display: grid; gap: 8px; }
+  .flow { grid-template-columns: repeat(3,1fr); }
+  .columns { grid-template-columns: 1fr 2fr 1fr; margin-top: 8px; }
+  .mobile { max-width: 360px; }
+  .steps { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  button, input, select { font: inherit; max-width: 100%; }
+  button { padding: 6px 10px; cursor: pointer; }
+  button[aria-current="step"] { font-weight: bold; border: 2px solid; }
+  label { display: block; margin: 8px 0; }
+  @media (max-width: 640px) {
+    .flow,.columns { grid-template-columns: 1fr; }
+  }
+</style>
+<h1>旅遊規劃｜色塊草圖</h1>
+<p>台南三日遊 · 示意資料 · Asia/Taipei · TWD · 無 AI CLI</p>
+<nav class="steps" aria-label="草圖畫面">
+  <button data-go="setup" aria-current="step">建立旅行</button>
+  <button data-go="import">匯入預覽</button>
+  <button data-go="plan">行程編排</button>
+  <button data-go="events">活動比較</button>
+  <button data-go="today">手機今日</button>
+</nav>
+<section id="setup">
+  <h2>建立旅行</h2>
+  <div class="block input">
+    <p>台南 · 3 天 2 夜 · 台南車站附近住宿</p>
+    <p>步行＋公車 · TWD 6,000／人 · 古蹟、美食、少步行</p>
+    <p>首日抵達 11:00 · 末日回程 17:30</p>
+    <button data-go="import">下一步：匯入收藏</button>
+  </div>
+</section>
+<section id="import" hidden>
+  <h2>匯入預覽</h2>
+  <div class="block places">
+    <p>Google Maps 收藏範例 · 2 筆待確認 · 1 筆重複略過</p>
+    <label>赤崁樓 <select><option>景點</option><option>吃喝</option><option>購物</option><option>交通</option><option>住宿</option></select></label>
+    <label>台南車站 <select><option>交通</option><option>景點</option><option>吃喝</option><option>購物</option><option>住宿</option></select></label>
+    <button data-go="plan">查看示例排程</button>
+  </div>
+</section>
+<section id="plan" hidden>
+  <h2>行程編排</h2>
+  <div class="columns">
+    <div class="block places"><strong>收藏卡片</strong><p>搜尋、分類、加入行程</p><p>吃喝／購物／交通／住宿／景點</p></div>
+    <div class="block plan"><strong>第 2 天 · 每日時間軸</strong><p>09:30 飯店出發</p><p>12:00 午餐 · 已鎖定</p><p>14:00 赤崁樓 · 可移動</p><p>編排操作：改日期、改時間、加入自訂活動、復原</p></div>
+    <div class="block review"><strong>規劃檢查</strong><p>下午有附近活動 · 公車改道待確認</p><button data-go="events">比較活動方案</button></div>
+  </div>
+</section>
+<section id="events" hidden>
+  <h2>附近活動與方案比較</h2>
+  <p>示意活動：街區遊行 · 第 2 天 13:00–16:00。查詢範圍是造訪日前後各 7 天。</p>
+  <div class="flow">
+    <div class="block review"><strong>保留原案</strong><p>14:00 造訪赤崁樓，公車改道待確認。</p></div>
+    <div class="block review"><strong>避開</strong><p>改成 10:00 造訪，保留 12:00 午餐。</p></div>
+    <div class="block review"><strong>參與</strong><p>13:00 參加遊行，景點移到第 3 天，票價待確認。</p></div>
+  </div>
+  <p><button data-go="plan">回編排</button> <button data-go="today">查看手機今日</button></p>
+</section>
+<section id="today" hidden>
+  <h2>手機今日</h2>
+  <div class="mobile">
+    <div class="block nav">第 2 天 · 離線副本狀態與上次同步時間</div>
+    <div class="block plan"><strong>下一站・午餐</strong><p>11:30 出發 · 12:00 抵達</p><p>地圖入口 · 站內倒數 · 匯出行事曆</p></div>
+    <div class="block review"><strong>今日活動影響</strong><p>13:00 後公車可能改道</p><button data-go="events">看活動影響</button></div>
+    <div class="block input"><strong>今日時間軸</strong><p>查看各站、切換日期、預覽延誤</p><button data-go="plan">返回編排</button></div>
+  </div>
+</section>
+<script>
+  const screens = document.querySelectorAll('section[id]');
+  const steps = document.querySelectorAll('.steps button');
+  document.querySelectorAll('button[data-go]').forEach(button => {
+    button.addEventListener('click', () => {
+      const destination = button.dataset.go;
+      screens.forEach(screen => { screen.hidden = screen.id !== destination; });
+      steps.forEach(step => {
+        if (step.dataset.go === destination) step.setAttribute('aria-current', 'step');
+        else step.removeAttribute('aria-current');
+      });
+      const heading = document.querySelector('#' + destination + ' h2');
+      heading.tabIndex = -1;
+      heading.focus();
+    });
+  });
+</script>
+</html>
